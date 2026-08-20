@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Providers } from "./providers";
 import { Header } from "../components/Header";
 
 // ==========================================
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 
 /**
  * Root layout structure serving as the root shell for the application.
- * Injects Google fonts, applies global provider wrappers, and sets the base dark mode class.
+ * Injects Google fonts and sets the base dark mode class.
  */
 export default function RootLayout({
   children,
@@ -45,10 +44,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Providers>
-          <Header />
-          {children}
-        </Providers>
+        <Header />
+        {children}
       </body>
     </html>
   );
