@@ -3,7 +3,6 @@
 import { useActionState, useEffect, useRef } from "react";
 import { fetchMoreItems, State } from "./actions";
 import { Loader2 } from "lucide-react";
-import { Card, CardBody } from "@heroui/react";
 import { motion } from "framer-motion";
 
 export function InfiniteScrollList({ initialState }: { initialState: State }) {
@@ -38,16 +37,16 @@ export function InfiniteScrollList({ initialState }: { initialState: State }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: Math.min((index % 10) * 0.05, 0.5) }}
           >
-            <Card className={`shadow-sm border-none ${item.color}`}>
-              <CardBody className="p-6">
+            <div className={`rounded-2xl shadow-sm ${item.color}`}>
+              <div className="p-6">
                 <h3 className="font-semibold text-lg text-neutral-900 dark:text-neutral-100 tracking-tight">
                   {item.title}
                 </h3>
                 <p className="text-neutral-600 dark:text-neutral-400 text-sm mt-2 leading-relaxed">
                   {item.description}
                 </p>
-              </CardBody>
-            </Card>
+              </div>
+            </div>
           </motion.div>
         ))}
       </div>
