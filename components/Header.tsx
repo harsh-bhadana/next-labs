@@ -22,7 +22,7 @@ export function Header() {
   // Navigation Configuration
   // ------------------------------------------
   const links = [
-    { href: "/", label: "Rendering Labs", icon: FlaskConical },
+    { href: "/the-rendering", label: "Rendering Labs", icon: FlaskConical },
     { href: "/performance-lab", label: "The Performance Lab", icon: Zap },
     { href: "/routing-lab", label: "The Routing Lab", icon: Map },
     { href: "/i18n-edge-lab", label: "i18n & Edge Lab", icon: Globe },
@@ -42,7 +42,7 @@ export function Header() {
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2 h-full">
           {links.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
             const Icon = link.icon;
             return (
               <Link
