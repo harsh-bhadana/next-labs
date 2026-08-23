@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FlaskConical, LayoutTemplate, Zap, Sparkles, Map, Globe, Wrench } from "lucide-react";
+import { CommandPalette } from "./CommandPalette";
 
 // ==========================================
 // Main Component
@@ -60,6 +61,7 @@ export function Header() {
             );
           })}
         </nav>
+        <CommandPalette />
       </div>
     </header>
   );
