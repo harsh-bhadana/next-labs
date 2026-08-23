@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Database, LayoutTemplate, Zap, RefreshCw, Shield, Map, Activity, Globe, Wrench, Sparkles, Cpu, Layers, GitBranch, Terminal } from "lucide-react";
+import { ArrowRight, Globe, Sparkles, Cpu, Layers, GitBranch, Terminal } from "lucide-react";
 
 const labs = [
   {
