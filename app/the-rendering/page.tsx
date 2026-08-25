@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BarChart2, Table, Zap, Database, MousePointer2, Shield } from "lucide-react";
+import { ArrowRight, BarChart2, Table, Zap, Database, MousePointer2, Shield, Tag } from "lucide-react";
 
 const specimens = [
   {
@@ -33,6 +33,14 @@ const specimens = [
     icon: <Database className="w-5 h-5" />,
     color: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
     borderColor: "border-purple-500/20"
+  },
+  {
+    name: "On-Demand Cache Invalidation",
+    description: "Tag-based invalidation pairing cacheTag() with revalidateTag() Server Actions.",
+    href: "/the-rendering/cache-invalidation",
+    icon: <Tag className="w-5 h-5" />,
+    color: "bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
+    borderColor: "border-fuchsia-500/20"
   },
   {
     name: "Infinite Scroll Native",
