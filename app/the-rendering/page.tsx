@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BarChart2, Table, Zap, Database, MousePointer2, Shield, Tag } from "lucide-react";
+import { ArrowRight, BarChart2, Table, Zap, Database, MousePointer2, Shield, Tag, Timer } from "lucide-react";
 
 const specimens = [
   {
@@ -41,6 +41,14 @@ const specimens = [
     icon: <Tag className="w-5 h-5" />,
     color: "bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
     borderColor: "border-fuchsia-500/20"
+  },
+  {
+    name: "Background Tasks (after)",
+    description: "Run non-blocking audit logs and analytics after the response streams using next/server after().",
+    href: "/the-rendering/after-tasks",
+    icon: <Timer className="w-5 h-5" />,
+    color: "bg-teal-500/10 text-teal-600 dark:text-teal-400",
+    borderColor: "border-teal-500/20"
   },
   {
     name: "Infinite Scroll Native",
