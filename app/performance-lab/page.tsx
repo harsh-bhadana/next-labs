@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Search, ThumbsUp, Zap, FormInput, RefreshCw, Gauge } from "lucide-react";
+import { ArrowRight, Search, ThumbsUp, Zap, FormInput, RefreshCw, Gauge, GitMerge } from "lucide-react";
 
 const experiments = [
   {
@@ -49,6 +49,14 @@ const experiments = [
     icon: <Gauge className="w-5 h-5" />,
     color: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
     borderColor: "border-rose-500/20"
+  },
+  {
+    name: "Streaming Promises with use()",
+    description: "Pass unawaited server promises directly to Client Components and unwrap them progressively via React 19's use() hook and Suspense.",
+    href: "/performance-lab/use-hook",
+    icon: <GitMerge className="w-5 h-5" />,
+    color: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
+    borderColor: "border-purple-500/20"
   }
 ];
 
