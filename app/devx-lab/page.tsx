@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Wrench, BarChart3, Search } from "lucide-react";
+import { ArrowRight, Wrench, BarChart3, Search, ShieldAlert } from "lucide-react";
 
 const specimens = [
   {
@@ -17,6 +17,14 @@ const specimens = [
     icon: <Search className="w-5 h-5 text-rose-500" />,
     color: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
     borderColor: "border-rose-500/20"
+  },
+  {
+    name: "Error Boundaries & Recovery",
+    description: "Isolate runtime crashes with segment error.tsx boundaries and recover cleanly using reset().",
+    href: "/devx-lab/error-boundaries",
+    icon: <ShieldAlert className="w-5 h-5 text-amber-500" />,
+    color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    borderColor: "border-amber-500/20"
   }
 ];
 
