@@ -277,5 +277,63 @@
     "included_in": "Next 15+ / React 19",
     "is_experimental": false,
     "summary": "Demonstrates multi-step forms utilizing useActionState and Server Actions. Toggling the visual JS-Off simulator runs the wizard via standard HTML post requests and full page SSR reloads, persisting data via session cookies."
+  },
+  {
+    "feature_name": "On-Demand Cache Invalidation",
+    "category": "Rendering Lab",
+    "url": "{basepath}/the-rendering/cache-invalidation",
+    "purpose": "Demonstrate surgical tag-based cache purging with cacheTag() and revalidateTag().",
+    "tech_used": [
+      "\"use cache\" directive",
+      "cacheTag()",
+      "cacheLife()",
+      "revalidateTag()"
+    ],
+    "included_in": "Next 16+",
+    "is_experimental": true,
+    "summary": "Caches independent metric and catalog panels with distinct tags so Server Actions can invalidate a single boundary without purging unrelated data."
+  },
+  {
+    "feature_name": "Background Tasks (after)",
+    "category": "Rendering Lab",
+    "url": "{basepath}/the-rendering/after-tasks",
+    "purpose": "Execute non-blocking audit logging after the response finishes streaming.",
+    "tech_used": [
+      "next/server after()",
+      "Server Actions",
+      "Suspense"
+    ],
+    "included_in": "Next 15+ (Stable)",
+    "is_experimental": false,
+    "summary": "Uses after() inside a Server Action to return responses immediately while recording simulated audit events post-response."
+  },
+  {
+    "feature_name": "Streaming Promises with use()",
+    "category": "Performance Lab",
+    "url": "{basepath}/performance-lab/use-hook",
+    "purpose": "Consume unawaited server promises directly in Client Components with React 19 use().",
+    "tech_used": [
+      "React 19 use()",
+      "Suspense",
+      "connection()",
+      "Streaming SSR"
+    ],
+    "included_in": "Next 15+ / React 19",
+    "is_experimental": false,
+    "summary": "Starts three independent async data fetches on the server and passes the raw promises to Client Components wrapped in Suspense for progressive resolution."
+  },
+  {
+    "feature_name": "Error Boundaries & Recovery",
+    "category": "DevX & Tooling Lab",
+    "url": "{basepath}/devx-lab/error-boundaries",
+    "purpose": "Isolate runtime errors per route segment with automatic reset() recovery.",
+    "tech_used": [
+      "error.tsx",
+      "React Error Boundary",
+      "reset()"
+    ],
+    "included_in": "Next 13+",
+    "is_experimental": false,
+    "summary": "Provides an interactive trigger that throws inside the route segment so developers can verify isolation and recover via reset() while keeping global navigation intact."
   }
 ]
