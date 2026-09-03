@@ -7,7 +7,7 @@ const labs = [
     slug: "the-rendering",
     description: "Server-side innovations and edge-computing experiments. Showcase of streaming SSR, PPR, component-level caching, and interceptors.",
     href: "/the-rendering",
-    specimenCount: 6,
+    specimenCount: 8,
     icon: <Layers className="w-6 h-6 text-emerald-500" />,
     color: "from-emerald-500/10 to-teal-500/5 text-emerald-600 dark:text-emerald-400",
     borderColor: "border-emerald-500/20 hover:border-emerald-500/40",
@@ -16,6 +16,8 @@ const labs = [
       { name: "PPR Dashboard", href: "/the-rendering/ppr-dashboard" },
       { name: "BFF Stock Ticker", href: "/the-rendering/bff-stocks" },
       { name: 'The "use cache" Specimen', href: "/the-rendering/use-cache-specimen" },
+      { name: "Cache Invalidation", href: "/the-rendering/cache-invalidation" },
+      { name: "Background Tasks (after)", href: "/the-rendering/after-tasks" },
       { name: "Proxy Interceptors", href: "/the-rendering/proxy-specimen" },
       { name: "Zero-JS Data Table", href: "/the-rendering/zero-js-table" },
       { name: "Infinite Scroll Native", href: "/the-rendering/infinite-scroll" }
@@ -26,12 +28,13 @@ const labs = [
     slug: "performance-lab",
     description: "Zero-latency patterns, concurrent rendering priority visualizers, React Compiler auto-memoization proof-of-concepts, and optimistic hooks.",
     href: "/performance-lab",
-    specimenCount: 6,
+    specimenCount: 7,
     icon: <Cpu className="w-6 h-6 text-rose-500" />,
     color: "from-rose-500/10 to-pink-500/5 text-rose-600 dark:text-rose-400",
     borderColor: "border-rose-500/20 hover:border-rose-500/40",
     glowColor: "group-hover:shadow-rose-500/5",
     specimens: [
+      { name: "Streaming Promises use()", href: "/performance-lab/use-hook" },
       { name: "Concurrent Priority Scheduler", href: "/performance-lab/priority-scheduler" },
       { name: "The Memo-Free Dashboard", href: "/performance-lab/memo-free" },
       { name: "Streaming useFormStatus Form", href: "/performance-lab/form-status" },
@@ -90,14 +93,15 @@ const labs = [
     slug: "devx-lab",
     description: "Deep observability, runtime diagnostics, startup lifecycle hooking, and nested error-boundary patterns.",
     href: "/devx-lab",
-    specimenCount: 2,
+    specimenCount: 3,
     icon: <Terminal className="w-6 h-6 text-violet-500" />,
     color: "from-violet-500/10 to-fuchsia-500/5 text-violet-600 dark:text-violet-400",
     borderColor: "border-violet-500/20 hover:border-violet-500/40",
     glowColor: "group-hover:shadow-violet-500/5",
     specimens: [
       { name: "Instrumentation & Tracing", href: "/devx-lab/instrumentation" },
-      { name: "Custom 404 Routing", href: "/devx-lab/not-found-routing" }
+      { name: "Custom 404 Routing", href: "/devx-lab/not-found-routing" },
+      { name: "Error Boundaries", href: "/devx-lab/error-boundaries" }
     ]
   }
 ];
