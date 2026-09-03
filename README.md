@@ -1,71 +1,64 @@
-# 🧪 NextJS Labs
+# NextJS Labs
 
-A high-performance laboratory for experimental Next.js 15/16 and React 19 specimens. This repository isolates advanced architectural patterns, performance optimization primitives, and new API demonstrations.
+A high-performance laboratory for experimental Next.js 16 and React 19 specimens. This repository isolates advanced architectural patterns, performance optimization primitives, and new API demonstrations.
 
----
-
-## 🔬 The Specimens
-
-### 🎭 Interactive & UI Lab
-Focus on buttery-smooth transitions and modern browser APIs.
-*   **[Animated View Transitions](app/interactive-ui-lab/view-transitions/page.tsx)**: Programmatic transition orchestration with React 19 `useViewTransition` hook.
-*   **[Drag-and-Drop Kanban](app/interactive-ui-lab/kanban/page.tsx)**: 🚀 **New** High-fidelity board with optimistic reordering and Framer Motion animations.
-
-### ⚡ Performance Lab
-Zero-latency patterns and React Compiler proof-of-concepts.
-*   **[Streaming useFormStatus Form](app/performance-lab/form-status/page.tsx)**: 🚀 **New** Zero-useState multi-step forms using React 19 status primitives.
-*   **[Zero-State Server CRUD](app/performance-lab/server-crud/page.tsx)**: A CRUD application with 0kb client-side state, powered entirely by Server Actions and `revalidatePath()`.
-*   **[Optimistic Mutations](app/performance-lab/optimistic-like/page.tsx)**: Leveraging React 19's `useOptimistic` for instant feedback on server roundtrips.
-*   **[Search-as-you-go](app/performance-lab/search-as-you-go/page.tsx)**: Fluid search filtering using `useDeferredValue` to maintain 60fps under heavy load.
-*   **[The Memo-Free Dashboard](app/performance-lab/memo-free/page.tsx)**: Proving the power of the **React Compiler** without manual `useMemo` or `useCallback`.
-
-### 🧬 The Rendering Lab
-Server-side innovations and edge-computing experiments.
-*   **[BFF Stock Ticker](app/the-rendering/bff-stocks/page.tsx)**: The Backend-for-Frontend pattern using `useSyncExternalStore` for real-time aggregated feeds.
-*   **[Zero-JS Data Table](app/the-rendering/zero-js-table/page.tsx)**: High-performance server-filtered tables using asynchronous `searchParams`.
-*   **[PPR Dashboard](app/the-rendering/ppr-dashboard/page.tsx)**: **Partial Prerendering** (PPR) for instant static shells with streamed dynamic content.
-*   **[The `use cache` Directive](app/the-rendering/use-cache-specimen/page.tsx)**: Experimental component-level caching.
-*   **[Infinite Scroll Native](app/the-rendering/infinite-scroll/page.tsx)**: Progressive enhancement for infinite feeds using `useActionState`.
-*   **[Proxy Interceptors](app/the-rendering/proxy-specimen/page.tsx)**: Next.js 16 Proxy layer for JWT rotation and geo-fencing.
-
-### 🛣️ Routing Lab
-Advanced routing patterns and internationalization.
-*   **[Modal Gallery](app/routing-lab/modal-gallery/page.tsx)**: Implementation of Parallel & Intercepting Routes for a sub-frame modal experience.
-*   **[Pure Next.js i18n](app/routing-lab/i18n/[locale]/page.tsx)**: Scalable multi-language routing without external libraries.
-
-### 🌍 i18n & Edge Lab
-Global distribution and edge-runtime optimization.
-*   **[Edge Runtime RSC](app/i18n-edge-lab/edge-runtime/page.tsx)**: Sub-50ms TTFB using globally distributed Edge Runtime.
-
-### 🛠️ DevX & Tooling Lab
-Observability, error handling, and developer experience.
-*   **[Instrumentation & Tracing](app/devx-lab/instrumentation/page.tsx)**: Server-side observability and lifecycle hooking with `instrumentation.ts`.
-*   **[Custom 404 Routing](app/devx-lab/not-found-routing/page.tsx)**: Contextual 404 designs using nested `not-found.tsx` boundaries.
+Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Command Palette** powered by [`features.json`](features.json).
 
 ---
 
-## 🛠️ Tech Stack & Pillars
+## The Specimens
 
-- **Next.js 16+**: Utilizing Turbopack, Partial Prerender, and Cache Components.
-- **React 19**: Powered by the React Compiler (Auto-memoization).
-- **Architecture**: Zero-JS where possible, Server Action driven mutations.
-- **Styling**: Tailwind CSS for responsive, immersive aesthetics.
+### Interactive & UI Lab
+* **[Animated View Transitions](app/interactive-ui-lab/view-transitions/page.tsx)**: Programmatic transition orchestration with `useViewTransition`.
+* **[Drag-and-Drop Kanban](app/interactive-ui-lab/kanban/page.tsx)**: Optimistic reordering with Framer Motion and Server Actions.
+* **[Progressive Form Wizard](app/interactive-ui-lab/form-wizard/page.tsx)**: Multi-step wizard with `useActionState` and cookie session persistence.
+
+### Performance Lab
+* **[Streaming Promises with `use()`](app/performance-lab/use-hook/page.tsx)**: Pass unawaited server promises directly to Client Components via React 19 `use()` and `<Suspense>`.
+* **[Concurrent Priority Scheduler](app/performance-lab/priority-scheduler/page.tsx)**: Visualize `useTransition` and `useDeferredValue` keeping animations smooth under heavy work.
+* **[Streaming useFormStatus Form](app/performance-lab/form-status/page.tsx)**: Zero-`useState` multi-step forms using React 19 status primitives.
+* **[Zero-State Server CRUD](app/performance-lab/server-crud/page.tsx)**: CRUD app powered entirely by Server Actions and `revalidatePath()`.
+* **[Optimistic Mutations](app/performance-lab/optimistic-like/page.tsx)**: Instant UI feedback using React 19 `useOptimistic`.
+* **[Search-as-you-go](app/performance-lab/search-as-you-go/page.tsx)**: Fluid search filtering using `useDeferredValue`.
+* **[The Memo-Free Dashboard](app/performance-lab/memo-free/page.tsx)**: React Compiler auto-memoization without manual `useMemo`/`useCallback`.
+
+### The Rendering Lab
+* **[On-Demand Cache Invalidation](app/the-rendering/cache-invalidation/page.tsx)**: Surgical cache purging with `"use cache"`, `cacheTag()`, and `revalidateTag()`.
+* **[Background Tasks with `after()`](app/the-rendering/after-tasks/page.tsx)**: Post-response audit logging using `next/server` `after()`.
+* **[BFF Stock Ticker](app/the-rendering/bff-stocks/page.tsx)**: Backend-for-Frontend pattern using `useSyncExternalStore`.
+* **[Zero-JS Data Table](app/the-rendering/zero-js-table/page.tsx)**: Server-filtered tables using asynchronous `searchParams`.
+* **[PPR Dashboard](app/the-rendering/ppr-dashboard/page.tsx)**: Partial Prerendering with instant static shells and streamed dynamic content.
+* **[The `use cache` Directive](app/the-rendering/use-cache-specimen/page.tsx)**: Component-level caching with `cacheLife` profiles.
+* **[Infinite Scroll Native](app/the-rendering/infinite-scroll/page.tsx)**: Progressive enhancement for infinite feeds using `useActionState`.
+* **[Proxy Interceptors](app/the-rendering/proxy-specimen/page.tsx)**: Next.js 16 `proxy.ts` layer for JWT rotation and geo-fencing.
+
+### Routing Lab
+* **[Modal Gallery](app/routing-lab/modal-gallery/page.tsx)**: Parallel & Intercepting Routes modal experience.
+* **[Pure Next.js i18n](app/routing-lab/i18n/[locale]/page.tsx)**: Multi-language routing via `[locale]` segments and server dictionaries.
+
+### i18n & Edge Lab
+* **[Edge Runtime RSC](app/i18n-edge-lab/edge-runtime/page.tsx)**: Geo-header detection and runtime comparison.
+
+### DevX & Tooling Lab
+* **[Error Boundaries & Recovery](app/devx-lab/error-boundaries/page.tsx)**: Segment-level `error.tsx` isolation with interactive `reset()` recovery.
+* **[Instrumentation & Tracing](app/devx-lab/instrumentation/page.tsx)**: Server lifecycle hooking with `instrumentation.ts`.
+* **[Custom 404 Routing](app/devx-lab/not-found-routing/page.tsx)**: Contextual 404 pages using nested `not-found.tsx` boundaries.
 
 ---
 
-## 🚀 Getting Started
+## Tech Stack
 
-1.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
-2.  **Run the lab**:
-    ```bash
-    npm run dev
-    ```
-3.  **Build production profile**:
-    ```bash
-    npm run build
-    ```
+- **Next.js 16+** (App Router, Turbopack, `use cache`, `after()`, `proxy.ts`, dynamic `sitemap.ts`/`robots.ts`)
+- **React 19** (React Compiler, `use()`, `useOptimistic`, `useActionState`, `useFormStatus`)
+- **Tailwind CSS v4** & **Framer Motion**
 
-Open [http://localhost:3000](http://localhost:3000) to dive into the dashboard.
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to explore the lab.
