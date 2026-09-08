@@ -20,7 +20,7 @@ function MetricSkeleton({ label }: { label: string }) {
   );
 }
 
-export default async function UseHookPage() {
+async function MetricStreamGroup() {
   await connection();
 
   // Start all promises in parallel on the server without awaiting them here.
@@ -47,6 +47,41 @@ export default async function UseHookPage() {
   );
 
   return (
+    <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <Suspense fallback={<MetricSkeleton label="Edge Cache Hit Rate" />}>
+        <UseHookClient
+          metricPromise={fastPromise}
+          accentClass="text-emerald-600 dark:text-emerald-400"
+        />
+      </Suspense>
+      <Suspense fallback={<MetricSkeleton label="Primary Read Replica" />}>
+        <UseHookClient
+          metricPromise={mediumPromise}
+          accentClass="text-blue-600 dark:text-blue-400"
+        />
+      </Suspense>
+      <Suspense fallback={<MetricSkeleton label="Inference Pipeline" />}>
+        <UseHookClient
+          metricPromise={slowPromise}
+          accentClass="text-pink-600 dark:text-pink-400"
+        />
+      </Suspense>
+    </section>
+  );
+}
+
+function MetricGroupFallback() {
+  return (
+    <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <MetricSkeleton label="Edge Cache Hit Rate" />
+      <MetricSkeleton label="Primary Read Replica" />
+      <MetricSkeleton label="Inference Pipeline" />
+    </section>
+  );
+}
+
+export default function UseHookPage() {
+  return (
     <div className="flex min-h-screen flex-col items-center bg-zinc-50 font-sans dark:bg-black">
       <main className="w-full max-w-4xl py-16 px-6 sm:px-12 flex flex-col gap-10">
         <Link
@@ -72,26 +107,9 @@ export default async function UseHookPage() {
           </p>
         </header>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <Suspense fallback={<MetricSkeleton label="Edge Cache Hit Rate" />}>
-            <UseHookClient
-              metricPromise={fastPromise}
-              accentClass="text-emerald-600 dark:text-emerald-400"
-            />
-          </Suspense>
-          <Suspense fallback={<MetricSkeleton label="Primary Read Replica" />}>
-            <UseHookClient
-              metricPromise={mediumPromise}
-              accentClass="text-blue-600 dark:text-blue-400"
-            />
-          </Suspense>
-          <Suspense fallback={<MetricSkeleton label="Inference Pipeline" />}>
-            <UseHookClient
-              metricPromise={slowPromise}
-              accentClass="text-pink-600 dark:text-pink-400"
-            />
-          </Suspense>
-        </section>
+        <Suspense fallback={<MetricGroupFallback />}>
+          <MetricStreamGroup />
+        </Suspense>
       </main>
     </div>
   );
