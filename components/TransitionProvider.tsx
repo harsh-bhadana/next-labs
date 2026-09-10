@@ -1,7 +1,6 @@
 "use client";
 
 import React, { createContext, useContext, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 
 // ==========================================
 // Types & Interfaces
@@ -38,7 +37,6 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
   // ------------------------------------------
   const [mode, setMode] = useState<TransitionMode>("morph"); // Controls the active keyframe animation stylesheet
   const [isPending, startTransition] = useTransition();      // Wraps Next.js route updates in concurrent transitions
-  const router = useRouter();
 
   // ------------------------------------------
   // Orchestration Methods

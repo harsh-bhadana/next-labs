@@ -2,7 +2,7 @@
 
 import { TransitionLink } from "@/components/TransitionLink";
 import { useViewTransition, TransitionMode } from "@/components/TransitionProvider";
-import { ArrowLeft, Sparkles, Layers, MoveRight, Maximize2 } from "lucide-react";
+import { ArrowLeft, Sparkles, Layers, MoveRight, Maximize2, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { galleryItems } from "./data";
@@ -25,7 +25,7 @@ export default function ViewTransitionsGallery() {
   // ------------------------------------------
   // Static Configuration
   // ------------------------------------------
-  const modes: { id: TransitionMode; label: string; icon: any; description: string }[] = [
+  const modes: { id: TransitionMode; label: string; icon: LucideIcon; description: string }[] = [
     { id: "crossfade", label: "Crossfade", icon: Layers, description: "Smooth root opacity transition" },
     { id: "slide", label: "Slide", icon: MoveRight, description: "Content slides across the screen" },
     { id: "morph", label: "Morph", icon: Maximize2, description: "Elements warp to new positions" },

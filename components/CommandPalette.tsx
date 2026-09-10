@@ -66,10 +66,9 @@ export function CommandPalette() {
 
   useEffect(() => {
     if (open) {
-      setSelectedIndex(0);
       requestAnimationFrame(() => inputRef.current?.focus());
     }
-  }, [open, query, activeCategory]);
+  }, [open]);
 
   const navigateTo = (item: FeatureItem) => {
     setOpen(false);
@@ -123,7 +122,10 @@ export function CommandPalette() {
               <input
                 ref={inputRef}
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setSelectedIndex(0);
+                }}
                 onKeyDown={handleInputKeyDown}
                 placeholder="Jump to a specimen, hook, or lab..."
                 className="w-full bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none"
@@ -143,7 +145,10 @@ export function CommandPalette() {
                 <button
                   key={category}
                   type="button"
-                  onClick={() => setActiveCategory(category)}
+                  onClick={() => {
+                    setActiveCategory(category);
+                    setSelectedIndex(0);
+                  }}
                   className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     activeCategory === category
                       ? "bg-blue-500/15 text-blue-600 dark:text-blue-400"

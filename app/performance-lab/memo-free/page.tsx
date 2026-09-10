@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import {
   Zap,
   Cpu,
@@ -57,7 +57,11 @@ export default function MemoFreeLab() {
   // ------------------------------------------
   // Hooks & Telemetry State
   // ------------------------------------------
-  const [hasMounted, setHasMounted] = useState(false);
+  const hasMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [sensors, setSensors] = useState<SensorData[]>(() => generateInitialData(false));
   const [tick, setTick] = useState(0);
   const [fps, setFps] = useState(0);
@@ -69,7 +73,6 @@ export default function MemoFreeLab() {
   // High-Frequency Update Loop
   // ------------------------------------------
   useEffect(() => {
-    setHasMounted(true);
     let animationFrameId: number;
     let batchOffset = 0;
     let lastUpdate = 0;

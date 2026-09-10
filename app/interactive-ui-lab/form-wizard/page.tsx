@@ -37,7 +37,7 @@ async function WizardLoader({
   if (errorsCookie) {
     try {
       initialErrors = JSON.parse(errorsCookie);
-    } catch (e) {
+    } catch {
       // Ignore invalid JSON format cookies
     }
   }

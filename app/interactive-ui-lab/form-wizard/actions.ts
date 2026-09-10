@@ -79,7 +79,6 @@ export async function submitStep(
   if (currentStep === 3) {
     const email = cookieStore.get("wizard_email")?.value || "";
     const username = cookieStore.get("wizard_username")?.value || "";
-    const theme = cookieStore.get("wizard_theme")?.value || "";
 
     if (!email || !username) {
       if (simulateNoJS) {
