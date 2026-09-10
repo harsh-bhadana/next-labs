@@ -19,10 +19,10 @@ export default function BffStocksPage() {
         {/* Navigation & Titles */}
         <header className="flex flex-col gap-6">
           <Link
-            href="/"
+            href="/the-rendering"
             className="group flex w-fit items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
           >
-            ← Back to Labs
+            ← Back to Rendering Lab
           </Link>
 
           <div className="flex flex-col gap-4">

@@ -111,7 +111,7 @@ async function ProxyContent() {
 // ==========================================
 
 /**
- * ProxySpecimenPage displays details on centralized proxy middleware processing.
+ * ProxySpecimenPage displays details on centralized Next.js 16 proxy.ts request interception.
  */
 export default function ProxySpecimenPage() {
   return (
@@ -121,11 +121,11 @@ export default function ProxySpecimenPage() {
       <main className="relative max-w-4xl mx-auto py-16 px-6 sm:px-12 flex flex-col gap-12">
         
         <Link 
-          href="/" 
+          href="/the-rendering" 
           className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors group w-fit"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          Back to Lab
+          Back to Rendering Lab
         </Link>
 
         <header className="flex flex-col gap-4">
