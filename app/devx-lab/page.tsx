@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Wrench, BarChart3, Search, ShieldAlert } from "lucide-react";
+import { ArrowRight, Wrench, BarChart3, Search, ShieldAlert, Cpu } from "lucide-react";
 
 const specimens = [
   {
@@ -25,6 +25,14 @@ const specimens = [
     icon: <ShieldAlert className="w-5 h-5 text-amber-500" />,
     color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     borderColor: "border-amber-500/20"
+  },
+  {
+    name: "Next.js DevTools MCP",
+    description: "Connect coding agents to the built-in /_next/mcp dev server endpoint via next-devtools-mcp.",
+    href: "/devx-lab/mcp-devtools",
+    icon: <Cpu className="w-5 h-5 text-cyan-500" />,
+    color: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
+    borderColor: "border-cyan-500/20"
   }
 ];
 
