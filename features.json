@@ -335,5 +335,19 @@
     "included_in": "Next 13+",
     "is_experimental": false,
     "summary": "Provides an interactive trigger that throws inside the route segment so developers can verify isolation and recover via reset() while keeping global navigation intact."
+  },
+  {
+    "feature_name": "Next.js DevTools MCP",
+    "category": "DevX & Tooling Lab",
+    "url": "{basepath}/devx-lab/mcp-devtools",
+    "purpose": "Connect coding agents to the built-in Next.js 16+ /_next/mcp dev server endpoint.",
+    "tech_used": [
+      "/_next/mcp",
+      "next-devtools-mcp",
+      ".mcp.json"
+    ],
+    "included_in": "Next 16+",
+    "is_experimental": false,
+    "summary": "Documents the project .mcp.json setup, live error/route/log inspection via next-devtools-mcp, and CVE-2026-94486 origin-check hardening."
   }
 ]

@@ -40,6 +40,7 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 * **[Edge Runtime RSC](app/i18n-edge-lab/edge-runtime/page.tsx)**: Geo-header detection and runtime comparison.
 
 ### DevX & Tooling Lab
+* **[Next.js DevTools MCP](app/devx-lab/mcp-devtools/page.tsx)**: Connect coding agents to `/_next/mcp` via [`.mcp.json`](.mcp.json) and `next-devtools-mcp`.
 * **[Error Boundaries & Recovery](app/devx-lab/error-boundaries/page.tsx)**: Segment-level `error.tsx` isolation with interactive `reset()` recovery.
 * **[Instrumentation & Tracing](app/devx-lab/instrumentation/page.tsx)**: Server lifecycle hooking with `instrumentation.ts`.
 * **[Custom 404 Routing](app/devx-lab/not-found-routing/page.tsx)**: Contextual 404 pages using nested `not-found.tsx` boundaries.

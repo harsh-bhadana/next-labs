@@ -93,12 +93,13 @@ const labs = [
     slug: "devx-lab",
     description: "Deep observability, runtime diagnostics, startup lifecycle hooking, and nested error-boundary patterns.",
     href: "/devx-lab",
-    specimenCount: 3,
+    specimenCount: 4,
     icon: <Terminal className="w-6 h-6 text-violet-500" />,
     color: "from-violet-500/10 to-fuchsia-500/5 text-violet-600 dark:text-violet-400",
     borderColor: "border-violet-500/20 hover:border-violet-500/40",
     glowColor: "group-hover:shadow-violet-500/5",
     specimens: [
+      { name: "Next.js DevTools MCP", href: "/devx-lab/mcp-devtools" },
       { name: "Instrumentation & Tracing", href: "/devx-lab/instrumentation" },
       { name: "Custom 404 Routing", href: "/devx-lab/not-found-routing" },
       { name: "Error Boundaries", href: "/devx-lab/error-boundaries" }
