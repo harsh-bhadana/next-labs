@@ -48,27 +48,39 @@ export function FormWizardClient({
   const [usernameVal, setUsernameVal] = useState(draftData.username);
   const [themeVal, setThemeVal] = useState(draftData.theme);
 
-  // Sync state if initial server step changes (important for JS-off navigation reloads)
-  useEffect(() => {
+  // Track previous server props to sync step without setState inside useEffect
+  const [prevInitialStep, setPrevInitialStep] = useState(initialStep);
+  const [prevInitialCompleted, setPrevInitialCompleted] = useState(initialIsCompleted);
+  if (initialStep !== prevInitialStep || initialIsCompleted !== prevInitialCompleted) {
+    setPrevInitialStep(initialStep);
+    setPrevInitialCompleted(initialIsCompleted);
     setActiveStep(initialStep);
     setIsClientCompleted(initialIsCompleted);
-  }, [initialStep, initialIsCompleted]);
+  }
 
-  // React 19: useActionState (manages progressive validation errors and actions status)
-  const [state, formAction, isPending] = useActionState(submitStep, initialErrors);
-
-  // Intercept action resolution in JS Mode to handle slide animations & history transitions
-  useEffect(() => {
-    if (simulateNoJS) return; // Ignore if JS is simulating turned off
-
-    if (state?.success) {
-      if (state.nextStep === "completed") {
-        setIsClientCompleted(true);
-        window.history.pushState(null, "", "/interactive-ui-lab/form-wizard?step=completed");
-      } else if (typeof state.nextStep === "number") {
-        setActiveStep(state.nextStep);
-        window.history.pushState(null, "", `/interactive-ui-lab/form-wizard?step=${state.nextStep}`);
+  // React 19: useActionState wrapping submitStep to advance step cleanly in JS mode
+  const [state, formAction, isPending] = useActionState(
+    async (prevState: typeof initialErrors, formData: FormData) => {
+      const result = await submitStep(prevState, formData);
+      if (!simulateNoJS && result?.success) {
+        if (result.nextStep === "completed") {
+          setIsClientCompleted(true);
+        } else if (typeof result.nextStep === "number") {
+          setActiveStep(result.nextStep);
+        }
       }
+      return result;
+    },
+    initialErrors
+  );
+
+  // Sync browser URL history with resolved action state in JS mode
+  useEffect(() => {
+    if (simulateNoJS || !state?.success) return;
+    if (state.nextStep === "completed") {
+      window.history.pushState(null, "", "/interactive-ui-lab/form-wizard?step=completed");
+    } else if (typeof state.nextStep === "number") {
+      window.history.pushState(null, "", `/interactive-ui-lab/form-wizard?step=${state.nextStep}`);
     }
   }, [state, simulateNoJS]);
 
