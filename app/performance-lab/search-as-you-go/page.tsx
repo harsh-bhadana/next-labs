@@ -19,6 +19,24 @@ const MOCK_ITEMS = Array.from({ length: 10000 }).map((_, i) => ({
 // Main Component Implementation
 // ==========================================
 
+function filterWithDelay(query: string) {
+  if (!query) return MOCK_ITEMS.slice(0, 100);
+
+  // Simulate an artificially heavy rendering task (20ms thread block)
+  const start = performance.now();
+  while (performance.now() - start < 20) {
+    // Blocks JS thread to demonstrate concurrent yield behaviors
+  }
+
+  const lower = query.toLowerCase();
+  return MOCK_ITEMS.filter(
+    (item) =>
+      item.title.toLowerCase().includes(lower) ||
+      item.value.includes(query) ||
+      item.category.toLowerCase().includes(lower)
+  ).slice(0, 100);
+}
+
 /**
  * PerformanceLabPage provides a search-as-you-go user interface
  * utilizing React 19's useDeferredValue to maintain responsive inputs.
@@ -38,22 +56,7 @@ export default function PerformanceLabPage() {
   // ------------------------------------------
   // Heavy Filtration Operation
   // ------------------------------------------
-  const filteredItems = useMemo(() => {
-    if (!deferredQuery) return MOCK_ITEMS.slice(0, 100);
-
-    // Simulate an artificially heavy rendering task (20ms thread block)
-    const start = performance.now();
-    while (performance.now() - start < 20) {
-      // Blocks JS thread to demonstrate concurrent yield behaviors
-    }
-
-    return MOCK_ITEMS.filter(
-      (item) =>
-        item.title.toLowerCase().includes(deferredQuery.toLowerCase()) ||
-        item.value.includes(deferredQuery) ||
-        item.category.toLowerCase().includes(deferredQuery.toLowerCase())
-    ).slice(0, 100);
-  }, [deferredQuery]);
+  const filteredItems = useMemo(() => filterWithDelay(deferredQuery), [deferredQuery]);
 
   const isStale = query !== deferredQuery; // Indicators if current input and resolved search values differ
 

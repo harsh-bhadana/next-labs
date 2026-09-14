@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useTransition, useMemo } from "react";
 import Link from "next/link";
-import { ArrowLeft, Play, Pause, RefreshCw, Cpu, Gauge, AlertCircle, Database, Search, ArrowUpDown, Clock } from "lucide-react";
+import { ArrowLeft, Play, Pause, RefreshCw, Cpu, Gauge, Database, Search, ArrowUpDown, Clock } from "lucide-react";
 
 // ==========================================
 // Types & Core Configurations
@@ -54,6 +54,41 @@ const GENERATED_LOGS: LogItem[] = Array.from({ length: 15000 }).map((_, i) => {
     message: `Worker node executing transaction segment: ${code} - Service: ${service}`
   };
 });
+
+function computeLogsWithLatency(deferredQuery: string, sortBy: "id" | "load" | "service") {
+  const t0 = performance.now();
+
+  // Simulate an artificially heavy computation thread freeze (60ms)
+  const blockStart = performance.now();
+  while (performance.now() - blockStart < 60) {
+    // Blocks JS thread to drop frame rate metrics and trigger jank
+  }
+
+  let result = GENERATED_LOGS;
+  if (deferredQuery) {
+    const lowerQuery = deferredQuery.toLowerCase();
+    result = GENERATED_LOGS.filter(
+      (log) =>
+        log.service.toLowerCase().includes(lowerQuery) ||
+        log.code.toLowerCase().includes(lowerQuery) ||
+        log.message.toLowerCase().includes(lowerQuery)
+    );
+  }
+
+  if (sortBy === "load") {
+    result = [...result].sort((a, b) => parseInt(b.load) - parseInt(a.load));
+  } else if (sortBy === "service") {
+    result = [...result].sort((a, b) => a.service.localeCompare(b.service));
+  } else {
+    result = [...result].sort((a, b) => a.id - b.id);
+  }
+
+  const t1 = performance.now();
+  return {
+    items: result.slice(0, 100),
+    latencyMs: Math.round(t1 - t0),
+  };
+}
 
 // ==========================================
 // Canvas Particle Simulation Engine
@@ -143,7 +178,6 @@ export default function PrioritySchedulerPage() {
   // ------------------------------------------
   const [fps, setFps] = useState(60);
   const [fpsHistory, setFpsHistory] = useState<number[]>(Array(40).fill(60));
-  const [renderLatency, setRenderLatency] = useState(0);
 
   // Refs for tracking canvas state and telemetry markers
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -260,45 +294,10 @@ export default function PrioritySchedulerPage() {
   // ------------------------------------------
   // Heavy Computation Block
   // ------------------------------------------
-  const filteredAndSortedLogs = useMemo(() => {
-    const t0 = performance.now();
-
-    // Simulate an artificially heavy computation thread freeze (60ms)
-    const blockStart = performance.now();
-    while (performance.now() - blockStart < 60) {
-      // Blocks JS thread to drop frame rate metrics and trigger jank
-    }
-
-    // Filter 15,000 items
-    let result = GENERATED_LOGS;
-    if (deferredQuery) {
-      const lowerQuery = deferredQuery.toLowerCase();
-      result = GENERATED_LOGS.filter(
-        (log) =>
-          log.service.toLowerCase().includes(lowerQuery) ||
-          log.code.toLowerCase().includes(lowerQuery) ||
-          log.message.toLowerCase().includes(lowerQuery)
-      );
-    }
-
-    // Sort items
-    if (sortBy === "load") {
-      result = [...result].sort((a, b) => parseInt(b.load) - parseInt(a.load));
-    } else if (sortBy === "service") {
-      result = [...result].sort((a, b) => a.service.localeCompare(b.service));
-    } else {
-      result = [...result].sort((a, b) => a.id - b.id);
-    }
-
-    const t1 = performance.now();
-    
-    // Safety check to prevent recursive renders since we measure state inside a hook
-    setTimeout(() => {
-      setRenderLatency(Math.round(t1 - t0));
-    }, 0);
-
-    return result.slice(0, 100); // Render top 100 logs in the DOM list viewport
-  }, [deferredQuery, sortBy]);
+  const { items: filteredAndSortedLogs, latencyMs: renderLatency } = useMemo(
+    () => computeLogsWithLatency(deferredQuery, sortBy),
+    [deferredQuery, sortBy]
+  );
 
   // ------------------------------------------
   // Scheduler Priority Routers
