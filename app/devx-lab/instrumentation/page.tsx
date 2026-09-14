@@ -41,14 +41,14 @@ async function triggerEvent(formData: FormData) {
  */
 export default async function InstrumentationPage() {
   const isBuild = process.env.NEXT_PHASE === 'phase-production-build' || process.env.NEXT_PHASE === 'phase-production-server';
-  const renderStart = isBuild ? 0 : performance.now();
+  const renderStart = isBuild ? 0 : telemetry.now();
   const traces = telemetry.getTraces();
   
   // Record this render event in the server telemetry store
   telemetry.record({
     type: "render",
     name: "Instrumentation Dashboard Render",
-    duration: isBuild ? 0 : performance.now() - renderStart,
+    duration: isBuild ? 0 : telemetry.now() - renderStart,
     metadata: { path: "/devx-lab/instrumentation" }
   });
 

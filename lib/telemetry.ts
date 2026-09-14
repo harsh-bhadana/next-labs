@@ -53,6 +53,10 @@ class TelemetryStore {
   public clear() {
     this.traces = [];
   }
+
+  public now(): number {
+    return performance.now();
+  }
 }
 
 export const telemetry = TelemetryStore.getInstance();
