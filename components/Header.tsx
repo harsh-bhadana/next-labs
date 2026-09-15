@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FlaskConical, LayoutTemplate, Zap, Sparkles, Map, Globe, Wrench } from "lucide-react";
 import { CommandPalette } from "./CommandPalette";
+import { ThemeToggle } from "./ThemeToggle";
 
 // ==========================================
 // Main Component
@@ -61,7 +62,10 @@ export function Header() {
             );
           })}
         </nav>
-        <CommandPalette />
+        <div className="ml-auto flex items-center gap-2 flex-shrink-0">
+          <CommandPalette />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
