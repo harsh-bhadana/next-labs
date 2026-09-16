@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BarChart2, Table, Zap, Database, MousePointer2, Shield, Tag, Timer } from "lucide-react";
+import { ArrowRight, BarChart2, Table, Zap, Database, MousePointer2, Shield, Tag, Timer, Radio } from "lucide-react";
 
 const specimens = [
   {
@@ -49,6 +49,14 @@ const specimens = [
     icon: <Timer className="w-5 h-5" />,
     color: "bg-teal-500/10 text-teal-600 dark:text-teal-400",
     borderColor: "border-teal-500/20"
+  },
+  {
+    name: "Server-Sent Events (SSE)",
+    description: "Real-time server-to-client push stream over persistent HTTP using ReadableStream and EventSource.",
+    href: "/the-rendering/sse-stream",
+    icon: <Radio className="w-5 h-5" />,
+    color: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
+    borderColor: "border-cyan-500/20"
   },
   {
     name: "Infinite Scroll Native",
