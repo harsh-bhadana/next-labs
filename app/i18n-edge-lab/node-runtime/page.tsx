@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowLeft, Cpu, Globe, Activity, AlertCircle, Languages } from "lucide-react";
 import { Suspense } from "react";
+import { telemetry } from "@/lib/telemetry";
 
 // Note: Exporting runtime = "nodejs" is commented out because experimental.useCache (Cache Components)
 // is enabled in next.config.ts, and Next.js 16 does not support custom runtime segment config
@@ -9,6 +10,7 @@ import { Suspense } from "react";
 // export const runtime = "nodejs";
 
 async function NodeRuntimeContent() {
+  const t0 = telemetry.now();
   const headersList = await headers();
   
   // Simulation of some small work
@@ -19,8 +21,7 @@ async function NodeRuntimeContent() {
   const region = headersList.get("x-vercel-ip-country-region") || "Unknown";
   const userLanguage = headersList.get("accept-language")?.split(",")[0] || "en-US";
   
-  const end = 120; // Simulated latency
-  const ttfb = end.toFixed(2);
+  const ttfb = (telemetry.now() - t0).toFixed(2);
 
   return (
     <div className="w-full flex flex-col gap-10">

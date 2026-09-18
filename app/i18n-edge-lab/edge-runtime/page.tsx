@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowLeft, Zap, Globe, Activity, AlertTriangle, Languages } from "lucide-react";
 import { Suspense } from "react";
+import { telemetry } from "@/lib/telemetry";
 
 // Note: Exporting runtime = "edge" is commented out because experimental.useCache (Cache Components)
 // is enabled in next.config.ts, and Next.js 16 does not support Edge runtime routes 
@@ -17,6 +18,7 @@ import { Suspense } from "react";
  * directly from edge-injected request headers.
  */
 async function EdgeRuntimeContent() {
+  const t0 = telemetry.now();
   const headersList = await headers();
   
   // Simulate a brief database query/resolving operation
@@ -28,8 +30,7 @@ async function EdgeRuntimeContent() {
   const region = headersList.get("x-vercel-ip-country-region") || "Unknown";
   const userLanguage = headersList.get("accept-language")?.split(",")[0] || "en-US";
   
-  const end = 45; // Simulated low latency in milliseconds
-  const ttfb = end.toFixed(2);
+  const ttfb = (telemetry.now() - t0).toFixed(2);
 
   return (
     <div className="w-full flex flex-col gap-10">
