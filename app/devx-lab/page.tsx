@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Wrench, BarChart3, Search, ShieldAlert, Cpu } from "lucide-react";
+import { ArrowRight, Wrench, BarChart3, Search, ShieldAlert, Cpu, Image as ImageIcon } from "lucide-react";
 
 const specimens = [
   {
@@ -33,6 +33,14 @@ const specimens = [
     icon: <Cpu className="w-5 h-5 text-cyan-500" />,
     color: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
     borderColor: "border-cyan-500/20"
+  },
+  {
+    name: "Dynamic OG Image Generator",
+    description: "Generate route-scoped PNG social preview cards dynamically with next/og ImageResponse.",
+    href: "/devx-lab/og-generator",
+    icon: <ImageIcon className="w-5 h-5 text-violet-500" />,
+    color: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    borderColor: "border-violet-500/20"
   }
 ];
 
