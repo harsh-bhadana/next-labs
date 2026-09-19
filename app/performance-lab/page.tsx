@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Search, ThumbsUp, Zap, FormInput, RefreshCw, Gauge, GitMerge } from "lucide-react";
+import { ArrowRight, Search, ThumbsUp, Zap, FormInput, RefreshCw, Gauge, GitMerge, ListFilter, Layers } from "lucide-react";
 
 const experiments = [
   {
@@ -57,6 +57,22 @@ const experiments = [
     icon: <GitMerge className="w-5 h-5" />,
     color: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
     borderColor: "border-purple-500/20"
+  },
+  {
+    name: "DOM Virtualization (50k Rows)",
+    description: "Compare windowed viewport rendering (~23 DOM nodes) against naive rendering on massive scrollable datasets.",
+    href: "/performance-lab/virtual-list",
+    icon: <ListFilter className="w-5 h-5" />,
+    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    borderColor: "border-emerald-500/20"
+  },
+  {
+    name: "Offscreen State (<Activity>)",
+    description: "Preserve draft state while pausing effects in hidden tabs using React 19.3's <Activity> boundary.",
+    href: "/performance-lab/activity-tabs",
+    icon: <Layers className="w-5 h-5" />,
+    color: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+    borderColor: "border-indigo-500/20"
   }
 ];
 
