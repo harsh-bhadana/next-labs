@@ -349,5 +349,61 @@
     "included_in": "Next 16+",
     "is_experimental": false,
     "summary": "Documents the project .mcp.json setup, live error/route/log inspection via next-devtools-mcp, and CVE-2026-94486 origin-check hardening."
+  },
+  {
+    "feature_name": "Server-Sent Events (SSE)",
+    "category": "Rendering Lab",
+    "url": "{basepath}/the-rendering/sse-stream",
+    "purpose": "Stream real-time telemetry frames from a Route Handler over persistent HTTP.",
+    "tech_used": [
+      "ReadableStream",
+      "EventSource",
+      "text/event-stream",
+      "Route Handlers"
+    ],
+    "included_in": "Next 13+",
+    "is_experimental": false,
+    "summary": "Contrasts server-pushed SSE streaming at /api/sse against client polling in the BFF Stock Ticker."
+  },
+  {
+    "feature_name": "Dynamic OG Image Generator",
+    "category": "DevX & Tooling Lab",
+    "url": "{basepath}/devx-lab/og-generator",
+    "purpose": "Generate route-scoped PNG social preview images with next/og ImageResponse.",
+    "tech_used": [
+      "opengraph-image.tsx",
+      "ImageResponse",
+      "Metadata API"
+    ],
+    "included_in": "Next 13.3+",
+    "is_experimental": false,
+    "summary": "Serves a dynamically rendered 1200x630 OpenGraph image and previews it inline alongside route metadata."
+  },
+  {
+    "feature_name": "DOM Virtualization (50k Rows)",
+    "category": "Performance Lab",
+    "url": "{basepath}/performance-lab/virtual-list",
+    "purpose": "Compare windowed viewport rendering against naive DOM rendering on huge lists.",
+    "tech_used": [
+      "Windowing",
+      "CSS transform",
+      "useMemo"
+    ],
+    "included_in": "React 18+ / 19",
+    "is_experimental": false,
+    "summary": "Renders 50,000 rows while mounting only ~23 DOM nodes inside the viewport, with a toggle to compare against naive DOM mounting."
+  },
+  {
+    "feature_name": "Offscreen State (<Activity>)",
+    "category": "Performance Lab",
+    "url": "{basepath}/performance-lab/activity-tabs",
+    "purpose": "Preserve component state while pausing effects in hidden tabs using React 19.3 <Activity>.",
+    "tech_used": [
+      "React 19.3 <Activity>",
+      "Effect lifecycle"
+    ],
+    "included_in": "React 19.3+",
+    "is_experimental": false,
+    "summary": "Demonstrates switching tabs with <Activity mode='hidden'> so draft text and timer state persist while intervals pause cleanly."
   }
 ]
