@@ -15,6 +15,8 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 
 ### Performance Lab
 * **[Streaming Promises with `use()`](app/performance-lab/use-hook/page.tsx)**: Pass unawaited server promises directly to Client Components via React 19 `use()` and `<Suspense>`.
+* **[DOM Virtualization (50k Rows)](app/performance-lab/virtual-list/page.tsx)**: Windowed viewport rendering keeping mounted DOM nodes flat across 50,000 rows.
+* **[Offscreen State (`<Activity>`)](app/performance-lab/activity-tabs/page.tsx)**: Preserve draft state while pausing effects in hidden tabs using React 19.3 `<Activity>`.
 * **[Concurrent Priority Scheduler](app/performance-lab/priority-scheduler/page.tsx)**: Visualize `useTransition` and `useDeferredValue` keeping animations smooth under heavy work.
 * **[Streaming useFormStatus Form](app/performance-lab/form-status/page.tsx)**: Zero-`useState` multi-step forms using React 19 status primitives.
 * **[Zero-State Server CRUD](app/performance-lab/server-crud/page.tsx)**: CRUD app powered entirely by Server Actions and `revalidatePath()`.
@@ -25,6 +27,7 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 ### The Rendering Lab
 * **[On-Demand Cache Invalidation](app/the-rendering/cache-invalidation/page.tsx)**: Surgical cache purging with `"use cache"`, `cacheTag()`, and `revalidateTag()`.
 * **[Background Tasks with `after()`](app/the-rendering/after-tasks/page.tsx)**: Post-response audit logging using `next/server` `after()`.
+* **[Server-Sent Events (SSE)](app/the-rendering/sse-stream/page.tsx)**: Live server-to-client push stream at `/api/sse` via `ReadableStream` and `EventSource`.
 * **[BFF Stock Ticker](app/the-rendering/bff-stocks/page.tsx)**: Backend-for-Frontend pattern using `useSyncExternalStore`.
 * **[Zero-JS Data Table](app/the-rendering/zero-js-table/page.tsx)**: Server-filtered tables using asynchronous `searchParams`.
 * **[PPR Dashboard](app/the-rendering/ppr-dashboard/page.tsx)**: Partial Prerendering with instant static shells and streamed dynamic content.
@@ -37,11 +40,12 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 * **[Pure Next.js i18n](app/routing-lab/i18n/[locale]/page.tsx)**: Multi-language routing via `[locale]` segments and server dictionaries.
 
 ### i18n & Edge Lab
-* **[Edge Runtime RSC](app/i18n-edge-lab/edge-runtime/page.tsx)**: Geo-header detection and runtime comparison.
+* **[Edge Runtime RSC](app/i18n-edge-lab/edge-runtime/page.tsx)**: Geo-header detection and runtime comparison with real server timing.
 
 ### DevX & Tooling Lab
 * **[Next.js DevTools MCP](app/devx-lab/mcp-devtools/page.tsx)**: Connect coding agents to `/_next/mcp` via [`.mcp.json`](.mcp.json) and `next-devtools-mcp`.
-* **[Error Boundaries & Recovery](app/devx-lab/error-boundaries/page.tsx)**: Segment-level `error.tsx` isolation with interactive `reset()` recovery.
+* **[Dynamic OG Image Generator](app/devx-lab/og-generator/page.tsx)**: Route-scoped PNG social preview cards generated with `next/og` `ImageResponse`.
+* **[Error Boundaries & Recovery](app/devx-lab/error-boundaries/page.tsx)**: Segment-level `error.tsx` isolation with interactive `reset()` recovery (plus root [`global-error.tsx`](app/global-error.tsx)).
 * **[Instrumentation & Tracing](app/devx-lab/instrumentation/page.tsx)**: Server lifecycle hooking with `instrumentation.ts`.
 * **[Custom 404 Routing](app/devx-lab/not-found-routing/page.tsx)**: Contextual 404 pages using nested `not-found.tsx` boundaries.
 
