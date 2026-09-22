@@ -22,6 +22,7 @@ const geistMono = Geist_Mono({
 // ==========================================
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: "Next-Labs | Experimental Rendering Specimens",
   description: "A state-of-the-art laboratory for exploring Next.js 16+, React 19, PPR, and advanced rendering patterns.",
 };
