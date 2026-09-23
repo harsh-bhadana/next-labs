@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Image as ImageIcon, Maximize2, FileText } from "lucide-react";
+import { ArrowRight, Image as ImageIcon, Maximize2, FileText, WifiOff } from "lucide-react";
 
 const experiments = [
   {
@@ -25,6 +25,14 @@ const experiments = [
     icon: <FileText className="w-5 h-5" />,
     color: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
     borderColor: "border-rose-500/20"
+  },
+  {
+    name: "Offline & Network Resilience",
+    description: "Detect offline transitions, queue mutations, and auto-flush on reconnect alongside experimental.useOffline.",
+    href: "/interactive-ui-lab/offline-resilience",
+    icon: <WifiOff className="w-5 h-5" />,
+    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    borderColor: "border-emerald-500/20"
   }
 ];
 
