@@ -59,6 +59,14 @@ const specimens = [
     borderColor: "border-cyan-500/20"
   },
   {
+    name: "Partial Prefetching Shells",
+    description: "Prefetch instant static shells while streaming dynamic Suspense holes on demand in Next.js 16.5.",
+    href: "/the-rendering/partial-prefetching",
+    icon: <Zap className="w-5 h-5" />,
+    color: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+    borderColor: "border-blue-500/20"
+  },
+  {
     name: "Infinite Scroll Native",
     description: "Progressively enhanced infinite feeds using useActionState and Server Actions.",
     href: "/the-rendering/infinite-scroll",
