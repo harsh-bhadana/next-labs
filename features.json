@@ -405,5 +405,48 @@
     "included_in": "React 19.3+",
     "is_experimental": false,
     "summary": "Demonstrates switching tabs with <Activity mode='hidden'> so draft text and timer state persist while intervals pause cleanly."
+  },
+  {
+    "feature_name": "Partial Prefetching Shells",
+    "category": "Rendering Lab",
+    "url": "{basepath}/the-rendering/partial-prefetching",
+    "purpose": "Showcase Next.js 16.5 Partial Prefetching delivering instant static shells with streamed holes.",
+    "tech_used": [
+      "cacheComponents",
+      "partialPrefetching",
+      "Suspense",
+      "connection()"
+    ],
+    "included_in": "Next 16.3+",
+    "is_experimental": false,
+    "summary": "Serves the route shell immediately from Partial Prerender while streaming dynamic request-time content inside Suspense."
+  },
+  {
+    "feature_name": "Typed Root Params",
+    "category": "Routing Lab",
+    "url": "{basepath}/routing-lab/root-params",
+    "purpose": "Access dynamic root layout parameters directly in deep Server Components via next/root-params.",
+    "tech_used": [
+      "next/root-params",
+      "App Router",
+      "Server Components"
+    ],
+    "included_in": "Next 16.3+",
+    "is_experimental": false,
+    "summary": "Compares prop-drilling locale params against generated getters exported from next/root-params."
+  },
+  {
+    "feature_name": "Offline & Network Resilience",
+    "category": "Interactive & UI Lab",
+    "url": "{basepath}/interactive-ui-lab/offline-resilience",
+    "purpose": "Queue mutations during offline transitions and flush automatically on reconnect.",
+    "tech_used": [
+      "useSyncExternalStore",
+      "navigator.onLine",
+      "experimental.useOffline"
+    ],
+    "included_in": "Next 16.3+",
+    "is_experimental": true,
+    "summary": "Provides an offline simulator and mutation retry queue paired with Next.js 16.3's experimental.useOffline configuration."
   }
 ]
