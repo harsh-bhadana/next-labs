@@ -12,6 +12,7 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 * **[Animated View Transitions](app/interactive-ui-lab/view-transitions/page.tsx)**: Programmatic transition orchestration with `useViewTransition`.
 * **[Drag-and-Drop Kanban](app/interactive-ui-lab/kanban/page.tsx)**: Optimistic reordering with Framer Motion and Server Actions.
 * **[Progressive Form Wizard](app/interactive-ui-lab/form-wizard/page.tsx)**: Multi-step wizard with `useActionState` and cookie session persistence.
+* **[Offline & Network Resilience](app/interactive-ui-lab/offline-resilience/page.tsx)**: Mutation retry queue with `navigator.onLine` and `experimental.useOffline` config.
 
 ### Performance Lab
 * **[Streaming Promises with `use()`](app/performance-lab/use-hook/page.tsx)**: Pass unawaited server promises directly to Client Components via React 19 `use()` and `<Suspense>`.
@@ -28,6 +29,7 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 * **[On-Demand Cache Invalidation](app/the-rendering/cache-invalidation/page.tsx)**: Surgical cache purging with `"use cache"`, `cacheTag()`, and `revalidateTag()`.
 * **[Background Tasks with `after()`](app/the-rendering/after-tasks/page.tsx)**: Post-response audit logging using `next/server` `after()`.
 * **[Server-Sent Events (SSE)](app/the-rendering/sse-stream/page.tsx)**: Live server-to-client push stream at `/api/sse` via `ReadableStream` and `EventSource`.
+* **[Partial Prefetching Shells](app/the-rendering/partial-prefetching/page.tsx)**: Prefetched static shells paired with streamed dynamic `<Suspense>` slots.
 * **[BFF Stock Ticker](app/the-rendering/bff-stocks/page.tsx)**: Backend-for-Frontend pattern using `useSyncExternalStore`.
 * **[Zero-JS Data Table](app/the-rendering/zero-js-table/page.tsx)**: Server-filtered tables using asynchronous `searchParams`.
 * **[PPR Dashboard](app/the-rendering/ppr-dashboard/page.tsx)**: Partial Prerendering with instant static shells and streamed dynamic content.
@@ -38,6 +40,7 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 ### Routing Lab
 * **[Modal Gallery](app/routing-lab/modal-gallery/page.tsx)**: Parallel & Intercepting Routes modal experience.
 * **[Pure Next.js i18n](app/routing-lab/i18n/[locale]/page.tsx)**: Multi-language routing via `[locale]` segments and server dictionaries.
+* **[Typed Root Params](app/routing-lab/root-params/page.tsx)**: Decoupled access to root layout params via `next/root-params`.
 
 ### i18n & Edge Lab
 * **[Edge Runtime RSC](app/i18n-edge-lab/edge-runtime/page.tsx)**: Geo-header detection and runtime comparison with real server timing.
@@ -45,7 +48,7 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 ### DevX & Tooling Lab
 * **[Next.js DevTools MCP](app/devx-lab/mcp-devtools/page.tsx)**: Connect coding agents to `/_next/mcp` via [`.mcp.json`](.mcp.json) and `next-devtools-mcp`.
 * **[Dynamic OG Image Generator](app/devx-lab/og-generator/page.tsx)**: Route-scoped PNG social preview cards generated with `next/og` `ImageResponse`.
-* **[Error Boundaries & Recovery](app/devx-lab/error-boundaries/page.tsx)**: Segment-level `error.tsx` isolation with interactive `reset()` recovery (plus root [`global-error.tsx`](app/global-error.tsx)).
+* **[Error Boundaries & Recovery](app/devx-lab/error-boundaries/page.tsx)**: Segment-level `error.tsx` and component-level `catchError()` recovery (plus root [`global-error.tsx`](app/global-error.tsx)).
 * **[Instrumentation & Tracing](app/devx-lab/instrumentation/page.tsx)**: Server lifecycle hooking with `instrumentation.ts`.
 * **[Custom 404 Routing](app/devx-lab/not-found-routing/page.tsx)**: Contextual 404 pages using nested `not-found.tsx` boundaries.
 
@@ -53,9 +56,10 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 
 ## Tech Stack
 
-- **Next.js 16+** (App Router, Turbopack, `use cache`, `after()`, `proxy.ts`, dynamic `sitemap.ts`/`robots.ts`)
-- **React 19** (React Compiler, `use()`, `useOptimistic`, `useActionState`, `useFormStatus`)
-- **Tailwind CSS v4** & **Framer Motion**
+- **Next.js 16.5+** (App Router, Turbopack, `cacheComponents`, `partialPrefetching`, `catchError`, `next/root-params`, `after()`, `proxy.ts`, dynamic `sitemap.ts`/`robots.ts`)
+- **React 19.3+** (React Compiler, `<Activity>`, `use()`, `useOptimistic`, `useActionState`, `useFormStatus`)
+- **Testing**: Vitest (`npm test`) & Playwright E2E (`npm run test:e2e`)
+- **Styling**: Tailwind CSS v4 (class-based dark mode toggle) & Framer Motion
 
 ---
 
@@ -64,6 +68,8 @@ Press **`Cmd+K`** (or **`Ctrl+K`**) anywhere in the app to open the global **Com
 ```bash
 npm install
 npm run dev
+npm test
+npm run test:e2e
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to explore the lab.
