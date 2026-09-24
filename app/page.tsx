@@ -7,13 +7,14 @@ const labs = [
     slug: "the-rendering",
     description: "Server-side innovations and edge-computing experiments. Showcase of streaming SSR, PPR, component-level caching, and interceptors.",
     href: "/the-rendering",
-    specimenCount: 9,
+    specimenCount: 10,
     icon: <Layers className="w-6 h-6 text-emerald-500" />,
     color: "from-emerald-500/10 to-teal-500/5 text-emerald-600 dark:text-emerald-400",
     borderColor: "border-emerald-500/20 hover:border-emerald-500/40",
     glowColor: "group-hover:shadow-emerald-500/5",
     specimens: [
       { name: "PPR Dashboard", href: "/the-rendering/ppr-dashboard" },
+      { name: "Partial Prefetching", href: "/the-rendering/partial-prefetching" },
       { name: "BFF Stock Ticker", href: "/the-rendering/bff-stocks" },
       { name: 'The "use cache" Specimen', href: "/the-rendering/use-cache-specimen" },
       { name: "Cache Invalidation", href: "/the-rendering/cache-invalidation" },
@@ -51,7 +52,7 @@ const labs = [
     slug: "interactive-ui-lab",
     description: "Buttery-smooth transitions, optimistic UI updates, Framer Motion board animations, and progressive enhancement multi-step wizards.",
     href: "/interactive-ui-lab",
-    specimenCount: 3,
+    specimenCount: 4,
     icon: <Sparkles className="w-6 h-6 text-indigo-500" />,
     color: "from-indigo-500/10 to-purple-500/5 text-indigo-600 dark:text-indigo-400",
     borderColor: "border-indigo-500/20 hover:border-indigo-500/40",
@@ -59,7 +60,8 @@ const labs = [
     specimens: [
       { name: "Drag-and-Drop Kanban", href: "/interactive-ui-lab/kanban" },
       { name: "Animated View Transitions", href: "/interactive-ui-lab/view-transitions" },
-      { name: "Progressive Form Wizard", href: "/interactive-ui-lab/form-wizard" }
+      { name: "Progressive Form Wizard", href: "/interactive-ui-lab/form-wizard" },
+      { name: "Offline Resilience", href: "/interactive-ui-lab/offline-resilience" }
     ]
   },
   {
@@ -67,14 +69,15 @@ const labs = [
     slug: "routing-lab",
     description: "Advanced App Router navigation paradigms, featuring sub-frame modal galleries via Parallel & Intercepting routes.",
     href: "/routing-lab",
-    specimenCount: 2,
+    specimenCount: 3,
     icon: <GitBranch className="w-6 h-6 text-blue-500" />,
     color: "from-blue-500/10 to-sky-500/5 text-blue-600 dark:text-blue-400",
     borderColor: "border-blue-500/20 hover:border-blue-500/40",
     glowColor: "group-hover:shadow-blue-500/5",
     specimens: [
       { name: "Modal Gallery", href: "/routing-lab/modal-gallery" },
-      { name: "Pure Next.js i18n", href: "/routing-lab/i18n" }
+      { name: "Pure Next.js i18n", href: "/routing-lab/i18n" },
+      { name: "Typed Root Params", href: "/routing-lab/root-params" }
     ]
   },
   {
